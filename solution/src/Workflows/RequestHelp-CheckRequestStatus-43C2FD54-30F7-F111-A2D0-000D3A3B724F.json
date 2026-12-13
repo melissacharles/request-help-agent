@@ -1,0 +1,374 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ria_sharedsharepointonline"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Site Url (ria_SiteUrl)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ria_SiteUrl"
+          }
+        },
+        "Requests List (ria_RequestsList)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ria_RequestsList"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "title": "RequestNumber",
+                  "type": "number",
+                  "x-ms-dynamically-added": true,
+                  "description": "The request number, for example 12",
+                  "x-ms-content-hint": "NUMBER"
+                },
+                "text": {
+                  "title": "RequesterEmail",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Email of the signed-in person asking",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "number",
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Initialize_lookup_result": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "LookupResult",
+                "type": "string",
+                "value": "Error"
+              }
+            ]
+          },
+          "runAfter": {}
+        },
+        "Initialize_request_title": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "RequestTitle",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_lookup_result": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_request_status": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "RequestStatus",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_request_title": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_request_stage": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "RequestStage",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_request_status": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_current_approver": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "CurrentApprover",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_request_stage": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Try": {
+          "type": "Scope",
+          "actions": {
+            "Get_the_request": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('Site Url (ria_SiteUrl)')",
+                  "table": "@parameters('Requests List (ria_RequestsList)')",
+                  "id": "@triggerBody()?['number']"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Check_the_request_belongs_to_the_person_asking": {
+              "type": "If",
+              "expression": {
+                "equals": [
+                  "@toLower(trim(coalesce(body('Get_the_request')?['RequesterEmail'], '')))",
+                  "@toLower(trim(coalesce(triggerBody()?['text'], '')))"
+                ]
+              },
+              "actions": {
+                "Record_the_request_as_found": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "LookupResult",
+                    "value": "Found"
+                  },
+                  "runAfter": {}
+                },
+                "Record_the_title": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "RequestTitle",
+                    "value": "@{body('Get_the_request')?['Title']}"
+                  },
+                  "runAfter": {
+                    "Record_the_request_as_found": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Record_the_status": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "RequestStatus",
+                    "value": "@{body('Get_the_request')?['Status']?['Value']}"
+                  },
+                  "runAfter": {
+                    "Record_the_title": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Record_the_stage": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "RequestStage",
+                    "value": "@{if(equals(body('Get_the_request')?['CurrentStage'], null), 'Not started', concat(formatNumber(body('Get_the_request')?['CurrentStage'], '0'), ' of ', formatNumber(coalesce(body('Get_the_request')?['TotalStages'], body('Get_the_request')?['CurrentStage']), '0')))}"
+                  },
+                  "runAfter": {
+                    "Record_the_status": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Record_the_current_approver": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "CurrentApprover",
+                    "value": "@{coalesce(body('Get_the_request')?['CurrentApproverEmail'], 'None')}"
+                  },
+                  "runAfter": {
+                    "Record_the_stage": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Record_the_request_as_not_yours": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "LookupResult",
+                      "value": "NotYours"
+                    },
+                    "runAfter": {}
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_the_request": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_current_approver": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "actions": {
+            "Check_the_request_was_not_found": {
+              "type": "If",
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@outputs('Get_the_request')?['statusCode']",
+                      404
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_the_request')?['statusCode']",
+                      400
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Record_the_request_as_not_found": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "LookupResult",
+                    "value": "NotFound"
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {
+                  "Record_the_lookup_as_failed": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "LookupResult",
+                      "value": "Error"
+                    },
+                    "runAfter": {}
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "result": "@variables('LookupResult')",
+              "title": "@variables('RequestTitle')",
+              "status": "@variables('RequestStatus')",
+              "stage": "@variables('RequestStage')",
+              "approver": "@variables('CurrentApprover')"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "title": {
+                  "title": "Title",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "stage": {
+                  "title": "Stage",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "approver": {
+                  "title": "Approver",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Catch": [
+              "Succeeded",
+              "Skipped"
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

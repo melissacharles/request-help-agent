@@ -1,0 +1,11 @@
+<botcomponent schemaname="ria_requesthelp_hkLYK1.RequestHelplibrary_3Mx5ymHa9FAuuBGgcCM9Z">
+  <componenttype>16</componenttype>
+  <description>Help articles for the request intake platform: submitting a request, request types and approvers, approval stages and escalation, what each status means, cancelling, and who to contact.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Request Help library</name>
+  <parentbotid>
+    <schemaname>ria_requesthelp_hkLYK1</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

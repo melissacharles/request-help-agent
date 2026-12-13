@@ -1,0 +1,11 @@
+<botcomponent schemaname="ria_requesthelp_hkLYK1.tool.RequestHelp-CheckRequestStatus_exn">
+  <componenttype>9</componenttype>
+  <description>Looks up one request by its request number for the signed-in person. Use it when someone asks about the status, stage or current approver of a specific request. Returns result Found, NotYours, NotFound or Error, plus title, status, stage and approver when Found.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Request Help - Check Request Status</name>
+  <parentbotid>
+    <schemaname>ria_requesthelp_hkLYK1</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>
