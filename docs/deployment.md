@@ -25,7 +25,7 @@ Copy `solution/deployment-settings.template.json` to `solution/deployment-settin
 
 - `ria_SiteUrl`: the site URL
 - `ria_RequestsList`: the Requests list ID
-- `ria_HelpLibrary`: the Request Help library ID
+- `ria_HelpLibrary`: the Request Help library ID. Nothing reads this yet (see step 4), but it records which library the environment uses
 - the SharePoint connection ID for `ria_sharedsharepointonline`
 
 If `RequestIntakeApproval` already set the first two in this environment, use the same values.
@@ -54,7 +54,7 @@ Open Request Help - Check Request Status and make sure it's turned on and using 
 
 ## 7. Publish and share
 
-1. Publish the agent in Copilot Studio.
+1. The exported agent is set to publish on import. Check that it shows Published in Copilot Studio, and publish it if it doesn't.
 2. Add the Teams and Microsoft 365 channel. In Dev the agent is available in Teams only, and that choice can't be changed after publishing.
 3. Share the agent with the requesters (Can use). Publishing doesn't share it. Before sharing, other users got "Your organization has prevented this agent from being installed."
 4. Requesters add the agent in Teams from the link in the channel settings.

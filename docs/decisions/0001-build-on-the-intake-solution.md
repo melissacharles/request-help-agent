@@ -9,7 +9,9 @@ The agent needs the same SharePoint site and Requests list as the request intake
 ## Decision
 
 - The `RequestHelpAgent` solution reuses `ria_SiteUrl`, `ria_RequestsList` and `ria_sharedsharepointonline` from `RequestIntakeApproval`, under the same `ria` publisher.
-- It adds one variable of its own, `ria_HelpLibrary`, for the Request Help library. It sits under `ria_SiteUrl`, like the intake list variables.
+- It adds one variable of its own, `ria_HelpLibrary`, which records the Request Help library's ID. It sits under `ria_SiteUrl`, like the intake list variables.
+
+  Update: nothing reads `ria_HelpLibrary` yet. The agent's SharePoint knowledge stores the library URL and doesn't take an environment variable, and the provision script takes the library name as a parameter. I kept the variable so each environment still records which library it uses.
 - Only the variable definitions are in the solution. Their values stay in each environment and come from the deployment settings file.
 
 ## Consequences

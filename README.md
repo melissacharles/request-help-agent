@@ -21,7 +21,7 @@ It builds on [request-intake-approval](https://github.com/melissacharles/request
 | Request Help agent | Copilot Studio agent with Microsoft authentication, published to Teams. Built from instructions, one knowledge source and one tool |
 | Request Help library | SharePoint document library on the requests-dev site, with versioning on |
 | Request Help - Check Request Status | Agent flow (called by the agent) with Try and Catch scopes. Returns `Found`, `NotYours`, `NotFound` or `Error` |
-| Environment variables | `ria_SiteUrl` and `ria_RequestsList` (reused from the intake solution), and `ria_HelpLibrary` |
+| Environment variables | `ria_SiteUrl` and `ria_RequestsList` (reused from the intake solution), and `ria_HelpLibrary`, which records the help library's ID. Nothing reads `ria_HelpLibrary` yet |
 | Connection reference | `ria_sharedsharepointonline` (reused from the intake solution) |
 
 ![The agent's setup in Copilot Studio](docs/images/agent-setup.png)

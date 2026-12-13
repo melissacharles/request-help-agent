@@ -34,5 +34,5 @@ This version of Copilot Studio builds agents from instructions, tools and knowle
 
 ## Known limits
 
-- The knowledge source is the library's URL. Copilot Studio's SharePoint knowledge doesn't take an environment variable, so this is the one address that has to be changed by hand in each environment.
+- The knowledge source is the library's URL. Copilot Studio's SharePoint knowledge doesn't take an environment variable, so this is the one address that has to be changed by hand in each environment. The solution's `ria_HelpLibrary` variable records the library's ID, but nothing reads it.
 - The tool runs in Invoker connection mode, so the SharePoint lookup may run with the asking person's own access. Requesters already need read access to the Requests list for the My Requests app.
