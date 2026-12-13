@@ -1,0 +1,32 @@
+kind: WorkflowTool
+workflowId: 43c2fd54-30f7-f111-a2d0-000d3a3b724f
+toolInputs:
+  - name: number
+    displayName: RequestNumber
+    description: The request number, for example 12
+
+  - name: text
+    displayName: RequesterEmail
+    description: Email of the signed-in person asking
+    value: =System.User.Email
+
+toolOutputs:
+  - name: result
+    displayName: Result
+
+  - name: title
+    displayName: Title
+
+  - name: status
+    displayName: Status
+
+  - name: stage
+    displayName: Stage
+
+  - name: approver
+    displayName: Approver
+
+connectionProperties:
+  $kind: ConnectionProperties
+  diagnostics:
+  mode: Invoker

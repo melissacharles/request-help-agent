@@ -1,0 +1,5 @@
+<botcomponent_workflowset>
+  <botcomponent_workflow botcomponentid.schemaname="ria_requesthelp_hkLYK1.tool.RequestHelp-CheckRequestStatus_exn" workflowid.workflowid="43c2fd54-30f7-f111-a2d0-000d3a3b724f">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+</botcomponent_workflowset>

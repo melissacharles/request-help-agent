@@ -1,0 +1,18 @@
+<environmentvariabledefinition schemaname="ria_HelpLibrary">
+  <apiid>/providers/microsoft.powerapps/apis/shared_sharepointonline</apiid>
+  <description default="Request Help library on the requests site, used as the agent's knowledge source">
+    <label description="Request Help library on the requests site, used as the agent's knowledge source" languagecode="1033" />
+  </description>
+  <displayname default="Help Library">
+    <label description="Help Library" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <parameterkey>table</parameterkey>
+  <parentdefinitionid>
+    <schemaname>ria_SiteUrl</schemaname>
+  </parentdefinitionid>
+  <secretstore>0</secretstore>
+  <type>100000004</type>
+</environmentvariabledefinition>

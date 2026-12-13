@@ -1,0 +1,14 @@
+{
+  "EnvironmentVariables": [
+    { "SchemaName": "ria_SiteUrl", "Value": "https://contoso.sharepoint.com/sites/requests-test" },
+    { "SchemaName": "ria_RequestsList", "Value": "<Requests list ID>" },
+    { "SchemaName": "ria_HelpLibrary", "Value": "<Request Help library ID>" }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "ria_sharedsharepointonline",
+      "ConnectionId": "<SharePoint connection ID>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    }
+  ]
+}
