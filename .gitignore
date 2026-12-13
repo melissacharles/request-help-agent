@@ -1,0 +1,13 @@
+# Build output
+out/
+*.zip
+
+# Environment-specific settings
+solution/deployment-settings.*.json
+!solution/deployment-settings.template.json
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
