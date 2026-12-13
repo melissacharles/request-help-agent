@@ -1,6 +1,10 @@
 # Flow design
 
-One cloud flow, inside the `RequestHelpAgent` solution.
+One agent flow, inside the `RequestHelpAgent` solution.
+
+The agent can only call Copilot Studio agent flows, not Power Automate cloud flows. Both are stored as workflows in Dataverse, and the `modernflowtype` column tells them apart (0 for a Power Automate flow, 1 for a Copilot Studio flow). I first created this one as a Power Automate flow, the same way as the intake flows, and the agent's tool picker didn't list it. Setting `modernflowtype` to 1 on the existing flow fixed it, with no change to the definition.
+
+Agent flow runs are billed against Copilot Studio capacity (Copilot Credits), not a Power Automate license. In my dev tenant that's the Copilot Studio trial.
 
 ## Request Help - Check Request Status
 
